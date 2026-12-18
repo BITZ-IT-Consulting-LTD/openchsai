@@ -510,23 +510,38 @@
   }
 
   // Change handlers
-  const handleCategoryChange = (value, text) => {
+  const handleCategoryChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     formData.case_category_id = value
   }
 
-  const handleGBVChange = (value, text) => {
+  const handleGBVChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     formData.gbv_related = value
   }
 
-  const handleJusticeChange = (value, text) => {
+  const handleJusticeChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     formData.justice_id = value
   }
 
-  const handleAssessmentChange = (value, text) => {
+  const handleAssessmentChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     formData.assessment_id = value
   }
 
-  const handleDispositionChange = (value, text) => {
+  const handleDispositionChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     formData.disposition_id = value
   }
 
