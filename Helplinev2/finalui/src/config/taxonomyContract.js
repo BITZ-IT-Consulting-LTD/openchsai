@@ -224,6 +224,79 @@ export const ENVIRONMENT_REGISTRY = {
         }
     },
 
+    // --- OPENCHS DEV / AWS CLOUD CONFIG (openchs-dev.bitz-itc.com) ---
+    // AMI/ATI and SIP are served by the backend's nginx on 443
+    // (/ami/sync, /ati/sync -> muu:8383; /ws -> asterisk:8088). There is no 8384.
+    // Taxonomy roots match the other Kenya environments.
+    'KE_DEV': {
+        COUNTRY_NAME: "Kenya Dev (AWS)",
+        COUNTRY_CODE: "254",
+        ENDPOINTS: {
+            API_BASE: "/api-proxy",
+            BACKEND_URL: "https://openchs-dev.bitz-itc.com",
+            BACKEND_PATH: "/helpline",
+            GATEWAY_AUTH: "https://demo-openchs.bitz-itc.com/api/token/",
+            GATEWAY_SEND_MSG: "https://backend.bitz-itc.com/api/whatsapp/whatsapp/send/",
+            AMI_HOST: "wss://openchs-dev.bitz-itc.com:443/ami/sync",
+            ATI_HOST: "wss://openchs-dev.bitz-itc.com:443/ati/sync",
+            // Dev Proxy Targets
+            DEV_TARGET_API: "https://openchs-dev.bitz-itc.com",
+            DEV_TARGET_AMI: "https://openchs-dev.bitz-itc.com:443",
+            DEV_TARGET_ATI: "https://openchs-dev.bitz-itc.com:443",
+            DEV_TARGET_SIP: "https://openchs-dev.bitz-itc.com:443",
+            SIP_WS_PATH: "/ws/",
+            AMI_WS_PATH: "/ami/sync",
+            ATI_WS_PATH: "/ati/sync"
+        },
+        VOIP: {
+            SIP_HOST: "openchs-dev.bitz-itc.com",
+            SIP_WS_URL: "wss://openchs-dev.bitz-itc.com/ws/",
+            SIP_USER_PREFIX: "",
+            SIP_PASS_PREFIX: import.meta.env?.VITE_SIP_PASS_PREFIX || '',
+            ICE_SERVERS: parseIceServers()
+        },
+        ROOTS: {
+            CASE_CATEGORY: "362557",
+            GENERAL_ASSESSMENT: "236694",
+            JUSTICE_SYSTEM_STATE: "236687",
+            REFERRAL_TYPE: "236707",
+            SERVICE_OFFERED: "113",
+            KNOW_ABOUT_116: "236700",
+            AGE_GROUP: "101",
+            GENDER: "120",
+            LOCATION: "88",
+            NATIONALITY: "126",
+            ID_TYPE: "362409",
+            LANGUAGE: "123",
+            TRIBE: "133",
+            RELATIONSHIP: "236634",
+            DISABILITY: "236669",
+            NOT_IN_SCHOOL: "362466",
+            SHARES_HOME: "236631",
+            OCCUPATION: "236648",
+            HEALTH_STATUS: "236660",
+            SCHOOL_TYPE: "236711",
+            SCHOOL_LEVEL: "236712",
+            HIV_STATUS: "105",
+            MARITAL_STATUS: "236654",
+            HOUSEHOLD_TYPE: "236674",
+            DISPOSITION: "362515",
+            GBV_RELATED: "118",
+        },
+        TRIGGERS: {
+            SEXUAL_ABUSE: "362271",
+            SERVICE_POLICE: "362036",
+            SERVICE_OTHER: "362042",
+            REFERRAL_OTHER: "362009",
+            SERVICE_REFERAL: "117",
+        },
+        DISPOSITIONS: {
+            NEW_CASE: "363037",
+            FOLLOW_UP: "362556",
+            COMPLETE: "362527",
+        }
+    },
+
     // --- DEMO / KENYA CLOUD CONFIG ---
     'DEMO': {
         COUNTRY_NAME: "Kenya Cloud",

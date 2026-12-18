@@ -37,7 +37,9 @@ let amiPort = '8384';
 if (amiHost) {
   try {
     const amiUrl = new URL(amiHost.replace('wss://', 'https://'));
-    if (amiUrl.port) amiPort = amiUrl.port;
+    // URL drops the scheme's default port, so an explicit :443 parses as ''.
+    // Fall back to 443 for wss/https rather than the 8384 guess.
+    amiPort = amiUrl.port || (amiUrl.protocol === 'https:' ? '443' : amiPort);
   } catch (_) {}
 }
 
