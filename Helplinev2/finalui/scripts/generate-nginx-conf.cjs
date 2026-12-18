@@ -54,6 +54,11 @@ const nginxConf = `server {
     root /usr/share/nginx/html;
     index index.html;
 
+    # nginx listens on 80 inside the container but is published on another
+    # port, so absolute redirects would send clients to port 80. Keep the
+    # Location header relative so the browser preserves host and port.
+    absolute_redirect off;
+
     # API Proxy - Forward requests to backend
     location /api-proxy/ {
         proxy_pass ${backendUrl}${backendPath}/;
