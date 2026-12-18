@@ -39,6 +39,14 @@
           <span class="text-sm">Cases</span>
         </RouterLink>
 
+        <!-- D-SAFE offers routed by OpenCARE: only where the offers desk is set up -->
+        <RouterLink v-if="hasPermission('cases') && DSAFE_OFFERS_URL" to="/offers"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200"
+          :class="getNavLinkClass($route.path === '/offers')">
+          <i-mdi-inbox-arrow-down-outline class="w-5 h-5" />
+          <span class="text-sm">Offers</span>
+        </RouterLink>
+
         <!-- Messages (Other Channels) - counsellor, supervisor, case manager, admin -->
         <RouterLink v-if="hasPermission('messages')" to="/messages"
           class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200"
@@ -158,6 +166,7 @@
 <script setup>
   import { useAuthStore } from '@/stores/auth'
   import { useRouter } from 'vue-router'
+  import { DSAFE_OFFERS_URL } from '@/utils/dsafeOffers'
 
   const props = defineProps({
     isDarkMode: {
