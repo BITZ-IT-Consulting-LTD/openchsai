@@ -14,6 +14,10 @@ export default defineConfig(({ mode }) => {
   const endpoints = config.ENDPOINTS;
 
   return {
+    // The app is served under a path prefix, not at the origin root.
+    // Router history derives from this via import.meta.env.BASE_URL.
+    base: '/helplinev2/',
+
     plugins: [
       vue(),
       tailwindcss(),

@@ -127,7 +127,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory('/demohelpline2/'),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes
 })
 

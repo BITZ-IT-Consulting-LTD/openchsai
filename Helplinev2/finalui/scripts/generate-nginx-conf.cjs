@@ -107,13 +107,17 @@ const nginxConf = `server {
         proxy_send_timeout 3600s;
     }
 
-    # Serve everything from root - Vite build puts files there
-    location / {
-        try_files $uri $uri/ /index.html;
+    # The app is served under /helplinev2/, matching Vite's base and the
+    # router history. Serving it at the origin root would break routing.
+    location /helplinev2/ {
+        try_files $uri $uri/ /helplinev2/index.html;
     }
 
+    # Convenience redirect so the bare host lands on the app.
+    location = / { return 302 /helplinev2/; }
+
     # Don't cache index.html
-    location = /index.html {
+    location = /helplinev2/index.html {
         add_header Cache-Control "no-cache, no-store, must-revalidate";
         expires 0;
     }
