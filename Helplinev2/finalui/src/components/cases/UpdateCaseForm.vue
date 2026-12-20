@@ -250,17 +250,26 @@
   })
 
   // Change handlers
-  const handleJusticeChange = (value, text) => {
+  const handleJusticeChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     localForm.value.justice_id = value
     textValues.value.justice_text = text
   }
 
-  const handleAssessmentChange = (value, text) => {
+  const handleAssessmentChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     localForm.value.assessment_id = value
     textValues.value.assessment_text = text
   }
 
-  const handleDispositionChange = (value, text) => {
+  const handleDispositionChange = (picked, pickedText) => {
+    // TaxonomySelect sends { id, text }; read either shape.
+    const value = picked && typeof picked === 'object' ? picked.id : picked
+    const text = picked && typeof picked === 'object' ? picked.text : pickedText
     localForm.value.disposition_id = value
     textValues.value.disposition_text = text
   }
