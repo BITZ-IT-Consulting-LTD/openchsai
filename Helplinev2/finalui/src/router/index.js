@@ -7,6 +7,7 @@ import Dashboard from '@/pages/Dashboard.vue'
 import Reports from '@/pages/Reports.vue'
 import Calls from '@/pages/Calls.vue'
 import Cases from '@/pages/Cases.vue'
+import Offers from '@/pages/Offers.vue'
 import Wallboard from '@/pages/Wallboard.vue'
 import Qa from '@/pages/Qa.vue'
 import Demo from '@/pages/Demo.vue'
@@ -48,6 +49,12 @@ const routes = [
     path: '/cases',
     name: 'Cases',
     component: Cases,
+    meta: { auth: true, permission: 'cases' }
+  },
+  {
+    path: '/offers',
+    name: 'Offers',
+    component: Offers,
     meta: { auth: true, permission: 'cases' }
   },
   {
